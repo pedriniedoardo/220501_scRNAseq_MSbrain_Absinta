@@ -2,12 +2,14 @@
 out/
 data/
 .Rproj.user/
+.vscode/
 
 # files
 .Rhistory
 .RData
 .Rproj.user
 .Ruserdata
+Rplots.pdf
 rcloneGdrivePersonal_data.out
 rcloneGdrivePersonal_data.err
 rcloneGdrivePersonal_data.log
