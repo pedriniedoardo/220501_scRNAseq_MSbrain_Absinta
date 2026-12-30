@@ -35,7 +35,10 @@ dir.create(out_object, recursive = TRUE, showWarnings = FALSE)
 
 # parameters --------------------------------------------------------------
 # k of the graph and number of harmony dimensions used to compute it
-k_graph <- 30
+# NOTICE: with k_graph = 30 the neighbourhoods are larger than recommended (median 151 cells, target 50-100).
+# In a test of the sizes only, k_graph = 20 gives a median of 96 cells (289 neighbourhoods, 99.7% of the cells covered), keeping d_graph = 30.
+# Changing k_graph changes the neighbourhoods, so all the DA results have to be recomputed
+k_graph <- 20
 d_graph <- 30
 
 # proportion of cells sampled as index of the neighbourhoods (few cells in the subset, so higher than the 0.1 default)
@@ -170,6 +173,11 @@ p_nhood <- plotNhoodGraphDA(milo, da_results, layout = "UMAP", alpha = fdr_thr) 
   scale_fill_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0, na.value = "grey50", name = "logFC\nBRL vs non-BRL")
 
 ggsave(file.path(out_image, "00_miloR_nhoodGraphDA_UMAP.pdf"), plot = p_umap + p_nhood, width = 16, height = 7)
+
+p_nhood2 <- plotNhoodGraphDA(milo, da_results, layout = "UMAP", alpha = 1) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0, na.value = "grey50", name = "logFC\nBRL vs non-BRL",limits = c(-3,3),oob = scales::squish)
+
+ggsave(file.path(out_image, "00_miloR_nhoodGraphDA_UMAP2.pdf"), plot = p_umap + p_nhood2, width = 16, height = 7)
 
 # annotation of the neighbourhoods ----------------------------------------
 # 1. annotateNhoods assigns to each neighbourhood the most abundant cluster among its cells, and saves the fraction of cells with that label (seurat_clusters_fraction)
